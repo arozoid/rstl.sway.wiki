@@ -1,6 +1,6 @@
 # install with install-min
 
-`install-min.sh` gives you a minimal sway desktop — everything install-base has plus audio/video codecs, NetworkManager, bluetooth, swaylock/swayidle, and the extra TUIs (rstl-pick, bluetui, clipse, wiremix, latuicon). the only thing missing is the full program bundle (latuicon is omitted, and only the file manager from your chosen program config is kept).
+`install-min.sh` gives you a minimal sway desktop that includes everything install-base has plus audio/video codecs, NetworkManager, bluetooth, swaylock/swayidle, and the extra TUIs (rstl-pick, bluetui, clipse, wiremix, latuicon). the only thing missing is the full program bundle. latuicon is omitted, and only the file manager from your chosen program config is kept.
 
 ## prerequisites
 
@@ -38,7 +38,7 @@ RSTL_PROGRAM=mouse ./install-min.sh --yes
 
 ## options
 
-- `RSTL_EOLIE=1` — bundles the eolie browser on top:
+- `RSTL_EOLIE=1` bundles the eolie browser on top:
 
   ```bash
   RSTL_EOLIE=1 ./install-min.sh --yes
@@ -56,6 +56,6 @@ RSTL_PROGRAM=mouse ./install-min.sh --yes
 
 ## differences from install-base / install
 
-install-min adds everything install-base omits (codecs, bluetooth, NetworkManager, swaylock/swayidle, the TUIs) but keeps the program config minimal — only the file manager is installed, not the full editor bundle + extras. `latuicon` (the icon picker) is only installed by the full `install.sh`.
+install-min adds everything install-base omits (codecs, bluetooth, NetworkManager, swaylock/swayidle, the TUIs) but keeps the program config minimal. only the file manager is installed, not the full editor bundle + extras. `latuicon` (the icon picker) is only installed by the full `install.sh`.
 
 for the full desktop with all programs and extras, use `install.sh` instead.

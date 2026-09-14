@@ -21,7 +21,7 @@ follow the steps and that's basically it.
 
 ---
 
-**default password is** `rstl` — change it right after first boot:
+the **default password is** `rstl`. change it right after first boot:
 
 ```bash
 echo 'user:your-new-password' | sudo chpasswd

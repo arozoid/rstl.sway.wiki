@@ -1,6 +1,6 @@
 # install the ISO directly onto the system
 
-the [GitHub Actions build](https://github.com/arozoid/rstl.sway/actions/workflows/build-iso.yml) produces hybrid bootable ISOs for each kernel × flavor × config × arch — they're the quickest way to try rstl.sway without touching your existing install.
+the [GitHub Actions build](https://github.com/arozoid/rstl.sway/actions/workflows/build-iso.yml) produces hybrid bootable ISOs for each kernel × flavor × config × arch. they're the quickest way to try rstl.sway without touching your existing install.
 
 the latest 2 releases are kept on the [releases page](https://github.com/arozoid/rstl.sway/releases); artifacts are also uploaded per run.
 
@@ -23,9 +23,9 @@ rstlsway-<kernel>-<flavor>-<config>-<arch>-<YYYYMMDD>-x86_64.iso
 sudo dd if=rstlsway-*.iso of=/dev/sdX bs=4M status=progress
 ```
 
-or use [Ventoy](https://www.ventoy.net) / `cp` / `rufus` — anything that writes the hybrid ISO. boot from the USB and you're in a fully working rstl.sway desktop. nothing is written to disk.
+or use [Ventoy](https://www.ventoy.net), `cp`, or `rufus`. anything that writes the hybrid ISO. boot from the USB and you're in a fully working rstl.sway desktop. nothing is written to disk.
 
-logins: `root` / `rustle` — password is `rstl` by default.
+logins: `root` / `rustle`. the password is `rstl` by default.
 
 ## install onto a system disk (frugal install)
 
@@ -52,7 +52,7 @@ the ISO contains a "frugal" directory tree (`<name>/` with vmlinuz, initrd.gz, `
    sudo grub-install          # if GRUB isn't already on the disk
    ```
 
-4. add a GRUB entry — edit `/etc/grub.d/40_custom` and paste this (replace the UUID):
+4. add a GRUB entry. edit `/etc/grub.d/40_custom` and paste this (replace the UUID):
 
    ```
    menuentry "rstl.sway (frugal)" {
@@ -68,7 +68,7 @@ the ISO contains a "frugal" directory tree (`<name>/` with vmlinuz, initrd.gz, `
    sudo grub-mkconfig -o /boot/grub/grub.cfg
    ```
 
-changes are still RAM-only (`w_changes=RAM2`); the frugal stays read-only on disk. multi-boot friendly — each wrap (cachyos / vdpup / rstl) gets its own name under `FRUGALS/`.
+changes are still RAM-only (`w_changes=RAM2`); the frugal stays read-only on disk. it's multi-boot friendly. each wrap (cachyos / vdpup / rstl) gets its own name under `FRUGALS/`.
 
 ## guided disk install (rstl-inst flavor)
 
@@ -85,6 +85,6 @@ write that ISO to USB, boot it, and the `rstl-inst` TUI launches on tty1 with op
 
 ## notes
 
-- the whole session runs in RAM — there is no persistent storage by default. save your work to an external drive if you want to keep it.
+- the whole session runs in RAM. there is no persistent storage by default. save your work to an external drive if you want to keep it.
 - the 07rootfs.sfs layer is shared between the three kernel wraps for a given flavor/config/arch, so the ISOs are larger than you'd expect from the kernel sizes alone (the rootfs dominates).
 - passwords: change them immediately after boot with `echo 'user:newpass' | sudo chpasswd`.

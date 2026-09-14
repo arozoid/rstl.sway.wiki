@@ -1,6 +1,6 @@
 # install with install-base
 
-`install-base.sh` gives you the bare minimum sway desktop on any arch linux system — no audio/video codecs, no bluetooth, no NetworkManager (uses `wpa_cli`/`wpa_supplicant` instead), no swaylock/swayidle, no TUIs (rstl-pick, bluetui, clipse, wiremix, latuicon). it keeps the sway + tuigreet + yambar + rofi + foot base.
+`install-base.sh` gives you the bare minimum sway desktop on any arch linux system. it has no audio/video codecs, no bluetooth, no NetworkManager (it uses `wpa_cli`/`wpa_supplicant` instead), no swaylock/swayidle, and no TUIs (rstl-pick, bluetui, clipse, wiremix, latuicon). it keeps the sway + tuigreet + yambar + rofi + foot base.
 
 this is what the CI builds use as the starting point for the ISOs.
 
@@ -35,11 +35,11 @@ the script runs these steps, prompting you to confirm or skip each one:
 6. set up the wallpaper
 7. set up battery alerts (40% / 80%)
 
-no editor / file manager program configuration is applied — install-base is flavor-agnostic.
+no editor / file manager program configuration is applied. install-base is flavor-agnostic.
 
 ## options
 
-- `RSTL_EOLIE=1` — bundles the eolie browser on top of the base desktop:
+- `RSTL_EOLIE=1` bundles the eolie browser on top of the base desktop:
 
   ```bash
   RSTL_EOLIE=1 ./install-base.sh --yes
@@ -55,7 +55,7 @@ no editor / file manager program configuration is applied — install-base is fl
   ```
 
 - drop your wallpaper at `~/Pictures/Wallpapers/wallpaper.jpg` or edit `~/.config/rstl.sway/wallpaper`
-- battery alerts run via cronie — add `~/.config/rstl.sway/scripts/batt.sh` to your crontab (see step 6 of `install.sh` for details)
+- battery alerts run via cronie. add `~/.config/rstl.sway/scripts/batt.sh` to your crontab (see step 6 of `install.sh` for details)
 - `rstlpk` (our minimal polkit agent) is fetched from GitHub releases on first run; no manual setup needed
 
 ## differences from install-min / install
